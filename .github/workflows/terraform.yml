@@ -1,0 +1,73 @@
+name: Terraform EKS IAM
+
+on:
+  pull_request:
+    paths:
+      - 'environments/**'
+      - 'modules/**'
+  push:
+    branches:
+      - main
+    paths:
+      - 'environments/**'
+      - 'modules/**'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy (dev, staging, prod)'
+        required: true
+        default: 'dev'
+        type: choice
+        options: [dev, staging, prod]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  terraform:
+    name: Terraform
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.7.0
+
+      - name: Configure AWS Credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+          role-session-name: GitHubActions-Terraform
+
+      - name: Set Environment
+        id: env
+        run: |
+          ENV="${{ github.event.inputs.environment }}"
+          echo "environment=${ENV:-dev}" >> "$GITHUB_OUTPUT"
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+        working-directory: environments/${{ steps.env.outputs.environment }}
+
+      - name: Terraform Init
+        run: terraform init
+        working-directory: environments/${{ steps.env.outputs.environment }}
+
+      - name: Terraform Validate
+        run: terraform validate
+        working-directory: environments/${{ steps.env.outputs.environment }}
+
+      - name: Terraform Plan
+        run: terraform plan -out=tfplan -no-color
+        working-directory: environments/${{ steps.env.outputs.environment }}
+
+      - name: Terraform Apply
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: terraform apply -auto-approve tfplan
+        working-directory: environments/${{ steps.env.outputs.environment }}
