@@ -2,7 +2,7 @@
 
 Production-grade Terraform modules for provisioning AWS EKS clusters with secure IAM architecture — including IRSA (IAM Roles for Service Accounts), OIDC provider configuration, and least-privilege node policies.
 
-> **Full Tutorial:** [Orchestrating Kubernetes and IAM with Terraform: A Comprehensive Guide](https://iamdevbox.com/posts/orchestrating-kubernetes-and-iam-with-terraform-a-comprehensive-guide/)
+> **Full Tutorial:** [Orchestrating Kubernetes and IAM with Terraform: A Comprehensive Guide](https://iamdevbox.com/posts/orchestrating-kubernetes-and-iam-with-terraform-a-comprehensive-guide/?utm_source=github&utm_medium=companion-repo&utm_campaign=terraform-eks-iam-infrastructure)
 
 ---
 
@@ -183,11 +183,11 @@ Must include: `AmazonEKSWorkerNodePolicy`, `AmazonEKS_CNI_Policy`, `AmazonEC2Con
 
 ## Related Resources on IAMDevBox
 
-- [Orchestrating Kubernetes and IAM with Terraform: A Comprehensive Guide](https://iamdevbox.com/posts/orchestrating-kubernetes-and-iam-with-terraform-a-comprehensive-guide/)
-- [Keycloak Docker Compose Production Setup Guide](https://iamdevbox.com/posts/keycloak-docker-compose-production-setup/)
-- [OAuth 2.0 Authorization Code Flow with PKCE](https://iamdevbox.com/posts/oauth-authorization-code-flow-pkce/)
-- [IAM Tools Comparison: Keycloak vs Auth0 vs Okta](https://iamdevbox.com/posts/iam-tools-comparison-complete-guide-to-identity-platforms/)
-- [More IAM Tutorials and Tools → IAMDevBox.com](https://iamdevbox.com/)
+- [Orchestrating Kubernetes and IAM with Terraform: A Comprehensive Guide](https://iamdevbox.com/posts/orchestrating-kubernetes-and-iam-with-terraform-a-comprehensive-guide/?utm_source=github&utm_medium=companion-repo&utm_campaign=terraform-eks-iam-infrastructure)
+- [Keycloak Docker Compose Production Setup Guide](https://iamdevbox.com/posts/keycloak-docker-compose-production-setup/?utm_source=github&utm_medium=companion-repo&utm_campaign=terraform-eks-iam-infrastructure)
+- [OAuth 2.0 Authorization Code Flow with PKCE](https://iamdevbox.com/posts/oauth-authorization-code-flow-pkce/?utm_source=github&utm_medium=companion-repo&utm_campaign=terraform-eks-iam-infrastructure)
+- [IAM Tools Comparison: Keycloak vs Auth0 vs Okta](https://iamdevbox.com/posts/iam-tools-comparison-complete-guide-to-identity-platforms/?utm_source=github&utm_medium=companion-repo&utm_campaign=terraform-eks-iam-infrastructure)
+- [More IAM Tutorials and Tools → IAMDevBox.com](https://iamdevbox.com/?utm_source=github&utm_medium=companion-repo&utm_campaign=terraform-eks-iam-infrastructure)
 
 ---
 
